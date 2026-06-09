@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Trained models (large — retrain via notebooks)
+models/saved/
+models/logs/*.db

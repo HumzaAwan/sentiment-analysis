@@ -1,0 +1,22 @@
+name: sentiment_analysis
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - fastapi==0.111.0
+    - uvicorn[standard]==0.29.0
+    - pydantic==2.7.1
+    - torch==2.3.0
+    - transformers==4.41.0
+    - scikit-learn==1.4.2
+    - pandas==2.2.2
+    - numpy==1.26.4
+    - emoji==2.12.1
+    - pyyaml==6.0.1
+    - matplotlib==3.8.4
+    - seaborn==0.13.2
+    - jupyter==1.0.0
+    - tqdm==4.66.4

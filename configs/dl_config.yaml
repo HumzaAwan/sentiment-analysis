@@ -1,0 +1,46 @@
+model:
+  name: "twitter-roberta-sentiment"
+  pretrained: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  version: "2.3"
+  num_labels: 3
+  label_map:
+    "-1": 0
+    "0": 1
+    "1": 2
+  label_names: ["negative", "neutral", "positive"]
+  hidden_dropout_prob: 0.1
+  attention_dropout_prob: 0.1
+
+data:
+  train_size: 0.8
+  val_size: 0.1
+  test_size: 0.1
+  random_state: 42
+  data_path: "data/processed/combined_dataset.csv"
+  max_length: 128
+
+training:
+  kfold_splits: 5
+  epochs: 10
+  batch_size: 16
+  learning_rate: 4.0e-6
+  encoder_learning_rate: 8.0e-7
+  weight_decay: 0.02
+  warmup_ratio: 0.1
+  early_stopping_patience: 2
+  early_stopping_metric: "val_loss"
+  freeze_encoder_epochs: 2
+  partial_unfreeze_layers: 2
+  label_smoothing: 0.01
+  use_augmentation: true
+  word_dropout_prob: 0.08
+  gradient_clip: 1.0
+  accumulation_steps: 1
+  retrain_on_trainval: false
+
+scheduler:
+  type: "cosine_with_warmup"
+
+output:
+  model_path: "models/saved/dl_model"
+  tokenizer_path: "models/saved/dl_model"
